@@ -1,1 +1,56 @@
-
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTS-tv</title>
+<style>
+body{margin:0;background:#0f0f0f;color:#fff;font-family:sans-serif}
+header{background:#e50914;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+.search{padding:10px}
+.search input{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:#1f1f1f;border-radius:12px;padding:15px;text-align:center;cursor:pointer}
+.card img{width:60px;height:60px;border-radius:50%;background:#fff}
+.card p{margin:8px 0 0;font-size:14px}
+#player{padding:10px;display:none}
+video{width:100%;border-radius:12px;background:#000}
+button{width:100%;padding:12px;background:#e50914;color:#fff;border:none;border-radius:10px;font-size:16px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>⚽ SPORTS-tv LIVE</header>
+<div class="search"><input id="s" placeholder="চ্যানেল খুঁজুন..." oninput="filter()"></div>
+<div id="player">
+<video id="v" controls autoplay></video>
+<p id="pname" style="text-align:center"></p>
+<button onclick="document.getElementById('player').style.display='none'">বন্ধ করুন</button>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+let channels=[
+{name:"T Sports HD",img:"https://via.placeholder.com/60?text=T",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"},
+{name:"Gazi TV - GTV",img:"https://via.placeholder.com/60?text=G",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"},
+{name:"Star Sports 1",img:"https://via.placeholder.com/60?text=S",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"},
+{name:"Sony Ten 1",img:"https://via.placeholder.com/60?text=Sony",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"},
+{name:"Willow Cricket",img:"https://via.placeholder.com/60?text=W",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"},
+{name:"BeIN Sports",img:"https://via.placeholder.com/60?text=BeIN",url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"}
+];
+function show(list){
+document.getElementById('grid').innerHTML=list.map((c,i)=>`<div class="card" onclick="play(${channels.indexOf(c)})"><img src="${c.img}"><p>${c.name}</p><p style="color:#0f0;font-size:12px">● LIVE</p></div>`).join('');
+}
+function play(i){
+let c=channels[i];
+document.getElementById('player').style.display='block';
+document.getElementById('pname').innerText=c.name;
+let v=document.getElementById('v'); v.src=c.url; v.play();
+window.scrollTo(0,0);
+}
+function filter(){
+let q=document.getElementById('s').value.toLowerCase();
+show(channels.filter(c=>c.name.toLowerCase().includes(q)));
+}
+show(channels);
+</script>
+</body>
+</html>
