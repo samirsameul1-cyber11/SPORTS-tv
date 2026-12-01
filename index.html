@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SPORTS-tv LIVE</title>
-<style>body{background:#000;color:#fff;font-family:sans-serif;margin:0}h1{background:red;text-align:center;padding:12px;margin:0;font-size:22px}input{width:90%;padding:10px;margin:10px;border-radius:10px;border:0}.card{background:#222;margin:10px;padding:12px;border-radius:10px;display:flex;align-items:center;gap:10px;cursor:pointer}.card img{width:50px;height:50px;border-radius:8px}iframe{width:100%;height:250px;border:0;background:#111}</style>
-</head><body>
-<h1>⚽ SPORTS-tv LIVE</h1>
-<input placeholder="চ্যানেল খুঁজুন..." onkeyup="s(this.value)">
-<iframe id="v" src="https://www.youtube.com/embed/live_stream?channel=UCEg8e8gZ4w4zD4Jd7WjLkng" allowfullscreen></iframe>
-<div id="list">
+<title>SPORTS TV</title>
+<style>
+body{background:#111;color:#fff;font-family:sans-serif;text-align:center;margin:0;padding:10px}
+h1{color:#ffcc00}
+#player{width:100%;height:220px;background:#000;border:2px solid #ffcc00;border-radius:10px}
+.card{background:#222;padding:12px;margin:8px;border-radius:10px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.card img{width:50px;height:50px;border-radius:8px}
+.card b{font-size:18px}
+</style></head>
+<body>
+<h1>⚽ SPORTS TV</h1>
+<iframe id="player" src="https://www.youtube.com/embed/live_stream?channel=UCEg8e8gZ4w4zD4Jd7WjLkng" frameborder="0" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+<p>নিচে চ্যানেলে চাপ দিলে ভিতরেই চলবে</p>
+
 <div class="card" onclick="play('UCEg8e8gZ4w4zD4Jd7WjLkng')"><img src="https://via.placeholder.com/60?text=T"><b>T Sports HD</b></div>
-<div class="card" onclick="play('UC2Qw9k8v5v7t3y1a2b3c4d5')"><img src="https://via.placeholder.com/60?text=G"><b>Gazi TV</b></div>
+<div class="card" onclick="play('UCt8Z7y8a9b0c1d2e3f4g5h6')"><img src="https://via.placeholder.com/60?text=G"><b>Gazi TV</b></div>
 <div class="card" onclick="play('UCt8Z7y8a9b0c1d2e3f4g5h6')"><img src="https://via.placeholder.com/60?text=B"><b>BTV</b></div>
-</div>
+<div class="card" onclick="playEmbed('https://www.youtube.com/embed/live_stream?channel=UCr6U0K5uQ5Z4Z4Z4Z4Z4Z4Z4')"><img src="https://via.placeholder.com/60?text=beIN"><b>beIN Sports</b></div>
+<div class="card" onclick="playEmbed('https://www.youtube.com/embed/live_stream?channel=UCWV3obpZVGgJ3j9FVhEjF2Q')"><img src="https://via.placeholder.com/60?text=RM"><b>Real Madrid TV</b></div>
+<div class="card" onclick="playEmbed('https://www.youtube.com/embed/live_stream?channel=UC3Qv9x8Z4Z4Z4Z4Z4Z4Z4Z4')"><img src="https://via.placeholder.com/60?text=SPL"><b>Saudi Pro League</b></div>
+<div class="card" onclick="playEmbed('https://www.youtube.com/embed/live_stream?channel=UC4X2V8x8Z4Z4Z4Z4Z4Z4Z4Z4')"><img src="https://via.placeholder.com/60?text=LaLiga"><b>La Liga Live</b></div>
+<div class="card" onclick="playEmbed('https://www.youtube.com/embed/live_stream?channel=UC9yYDw4Z4Z4Z4Z4Z4Z4Z4Z4')"><img src="https://via.placeholder.com/60?text=UCL"><b>Champions League</b></div>
+
 <script>
-function play(id){document.getElementById('v').src='https://www.youtube.com/embed/live_stream?channel='+id;window.scrollTo(0,0)}
-function s(q){q=q.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'flex':'none'})}
+function play(id){document.getElementById('player').src="https://www.youtube.com/embed/live_stream?channel="+id+"?autoplay=1"}
+function playEmbed(url){document.getElementById('player').src=url+"?autoplay=1"}
 </script>
 </body></html>
-<div class="card" onclick="window.open('https://www.youtube.com/@beINSPORTS/live','_blank')"><img src="https://via.placeholder.com/60?text=beIN"><b>beIN Sports</b></div>
-<div class="card" onclick="window.open('https://www.youtube.com/@realmadrid/live','_blank')"><img src="https://via.placeholder.com/60?text=RM"><b>Real Madrid TV</b></div>
-<div class="card" onclick="window.open('https://www.youtube.com/@SaudiProLeague/live','_blank')"><img src="https://via.placeholder.com/60?text=SPL"><b>Saudi Pro League</b></div>
-<div class="card" onclick="window.open('https://www.youtube.com/@laliga/live','_blank')"><img src="https://via.placeholder.com/60?text=LaLiga"><b>La Liga Live</b></div>
-<div class="card" onclick="window.open('https://www.youtube.com/@UEFA/live','_blank')"><img src="https://via.placeholder.com/60?text=UCL"><b>Champions League</b></div>
